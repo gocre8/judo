@@ -2062,6 +2062,7 @@ export const moves: Move[] = [
     practice: "Jiu-Jitsu",
     name: "Mount",
     japaneseName: "Mount",
+    imageSrc: "/moves/mount.png",
     section: "Pins",
     family: "Mount",
     category: "Position",
