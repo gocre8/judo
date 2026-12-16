@@ -29,14 +29,12 @@
    - I matched each title against the move.
    - For 13 ambiguous ones I also read the video description. That turned up the Kesting chapter list.
    - **I did not watch the videos.** The match % reflects title + channel + description. Kodokan clips get 95% because the channel names each clip exactly. BJJ clips get 70–90%.
-4. **Paywalled course pages are excluded.** Some clips are free samples from paid courses (BJJ Fanatics, Gordon Ryan); the YouTube clip itself is free.
+4. **Paywalled course pages are excluded.** Some clips are free samples from paid courses (BJJ Fanatics, Gordon Ryan); the YouTube clip itself is free. **Free only (Geoffrey, 2026-12-16):** every link in this file is free to watch on YouTube with no login or purchase.
 
 ### Two things the main session should know
 
 - **The first `kind: "video"` resource is the one embedded**: `move.resources.find(...)` in `app/moves/[id]/page.tsx`. So the order of resources matters. That is why the "add-primary" items go *before* the existing video.
-- **Start times are dropped.** `getYouTubeEmbedUrl` keeps only `v=` and drops `t=`. The three kesa links point at chapters (1:06, 1:25, 2:24), but the card will play them from 0:00.
-  - The fix would be small: read `t` and append `?start=N` to the embed URL.
-  - That is an app change, so I didn't make it. It's left as a decision.
+- **Start times now work (fixed 2026-12-16).** `getYouTubeEmbedUrl` in `app/moves/[id]/page.tsx` now reads `t=` or `start=` in any form (`66`, `66s`, `1m6s`) and adds `?start=N` to the embed URL. The three kesa chapter links therefore start at 1:06, 1:25 and 2:24. Checks: 7/7 URL cases pass, `tsc --noEmit` is clean, and existing embeds still render in the browser.
 
 ## Table (all 78 moves)
 
@@ -344,5 +342,5 @@ There are 51 entries: 42 new, 6 replacements and 3 add-primary. Moves marked "ke
 ## Not done / caveats
 
 - **I didn't watch the videos.** Check the 70–75% BJJ picks before they go on the cards: `side-control-triangle`, `north-south-triangle`, `super-chill-cross-side`, `cross-side-crucifix`, `back-control`, `leg-drag` and `half-guard-bottom`.
-- **`super-chill-cross-side`:** the clip is a class video from Black Dragon BJJ, a gym that teaches Henry Akins's "Super Chill" material. The clip supports the Akins attribution, but it isn't Akins's own channel. If Geoffrey wants only Akins's own content, the official clips are paid course samples or long (21 min and up).
+- **`super-chill-cross-side`:** the clip is a class video from Black Dragon BJJ, a gym that teaches Henry Akins's "Super Chill" material. The clip supports the Akins attribution, but it isn't Akins's own channel. If Geoffrey wants only Akins's own content, the official clips are paid course samples or long (21 min and up). **Decision (Geoffrey, 2026-12-16): use only free material.** Keep this free class clip and don't use paid Akins course content.
 - **Links can break later.** Videos can be removed or have embedding turned off. A re-check is quick: query `https://www.youtube.com/oembed?url=<watch-url>&format=json`.
