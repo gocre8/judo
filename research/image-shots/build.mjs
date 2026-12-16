@@ -98,7 +98,8 @@ const S = {
   'cross-grip-mount-control': ['top: W, bottom: B', `W in mount on B. W reaches across B's body, palm up, and grips B's far wrist (W's right hand on B's right wrist). W's other hand is posted by B's head.`, `Current image is no-gi on a blue mat and the grip reads as at the face: REDO RECOMMENDED.`],
 };
 
-const tier = m => !m.img ? 1 : m.img.startsWith('/branch-boards') ? 2 : m.img.startsWith('/throws') ? 3 : 4;
+// SVG boards/fallbacks are hidden in the app since 2026-12-16, so board moves count as 'no image' (P1).
+const tier = m => (!m.img || m.img.endsWith('.svg')) ? 1 : m.img.startsWith('/throws') ? 3 : 4;
 const status = m => !m.img ? (fallback(m) ? `none (auto fallback ${fallback(m)})` : 'none') : m.img.startsWith('/branch-boards') ? `placeholder board \`${m.img}\`` : `dedicated \`${m.img}\``;
 function fallback(m){const p=m.practice,t=m.tags,f=m.family;
  if(t.includes('Standing'))return 'standing.svg';
@@ -118,7 +119,7 @@ if (missing.length || extra.length) { console.error({missing, extra}); process.e
 const sorted = order.map(id => byId[id]).sort((a,b)=>tier(a)-tier(b));
 
 let md = fs.readFileSync(root + 'research/image-shots/header.md', 'utf8'); // header with style guide + template
-const tierName = {1:'P1 — no image',2:'P2 — placeholder board',3:'P3 — redo labelled Judo throw',4:'P4 — existing dedicated (optional redo)'};
+const tierName = {1:'P1 — no image shown (none, or a hidden SVG board)',2:'P2 — placeholder board',3:'P3 — redo labelled Judo throw',4:'P4 — existing dedicated (optional redo)'};
 let cur=0, n=0;
 md += `\n## Shot list (${moves.length} moves)\n\nW = white gi = the person doing the move. B = blue gi = partner. Grips assume right-handed.\n`;
 for (const m of sorted) {

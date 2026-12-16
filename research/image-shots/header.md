@@ -11,11 +11,11 @@ This file is generated: edit `research/image-shots/shots.mjs` (scenes) or `resea
 | Current image | Moves | Notes |
 | --- | --- | --- |
 | None (shows an auto "Position art" fallback, or nothing) | 40 | P1, highest priority. 23 core moves plus the 17 research moves added 2026-12-16 (Judo counters, ashi-guruma, kosoto-gake, sumi-gaeshi, yoko-shiho-gatame, guard kimura, guillotine, omoplata, KOB far-side armbar, baseball-bat choke). For Judo counters, W (white) is the person countering and B (blue) is the original attacker. |
-| Shared placeholder board (`/branch-boards/*.svg`) | 16 | P2. Includes the Kesa Gatame and North-South anchors. |
+| Shared placeholder board (`/branch-boards/*.svg`) | 16 | **Now P1.** Since 2026-12-16 the app hides all `.svg` art (Geoffrey: too abstract to read), so these moves show no image. Replace the `.svg` `imageSrc` with the PNG once one is accepted. |
 | Old labelled Judo throw (`/throws/*.png`) | 17 moves (19 PNGs, incl. the v1 `ouchi-gari.png` and `seoi-nage.png`) | P3. Different style: portrait sketch with baked-in title text. When replaced, move the originals to `public/archive/throws/`. Never delete them. |
 | Dedicated on-style BJJ (`/bjj-side-control/*.png`) | 5 | P4. Keep. Each has a small Gemini sparkle mark bottom-right. `cross-grip-control.png` is no-gi on a blue mat and the grip reads as at the face, so a redo is recommended. |
 
-`public/position-fallbacks/` holds copies of the bjj-side-control PNGs plus position SVGs. `lib/image-utils.ts` shows the SVGs only when `imageSrc` is empty.
+`public/position-fallbacks/` holds copies of the bjj-side-control PNGs plus position SVGs. The app no longer shows any SVG (boards or position fallbacks); the files stay on disk.
 
 ## Style guide
 
@@ -56,6 +56,6 @@ Do NOT include any text, letters, labels, arrows, numbers, logos, patches, water
 
 ## Priority order
 
-P1 moves with no image (base positions first, so they can serve as same-family references) → P2 placeholder boards → P3 redo the labelled Judo throws → P4 optional redo of existing dedicated art.
+P1 moves showing no image (never had one, or had a now-hidden SVG board; base positions first) → P3 redo the labelled Judo throws → P4 optional redo of existing dedicated art.
 
 Sources for "moment to depict": each move's `setup` and `steps` in `data/moves.ts`, plus standard Kodokan/BJJ mechanics where the data is silent. Where the two disagree, the row says so, with a confidence %.

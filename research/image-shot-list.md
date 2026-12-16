@@ -11,11 +11,11 @@ This file is generated: edit `research/image-shots/shots.mjs` (scenes) or `resea
 | Current image | Moves | Notes |
 | --- | --- | --- |
 | None (shows an auto "Position art" fallback, or nothing) | 40 | P1, highest priority. 23 core moves plus the 17 research moves added 2026-12-16 (Judo counters, ashi-guruma, kosoto-gake, sumi-gaeshi, yoko-shiho-gatame, guard kimura, guillotine, omoplata, KOB far-side armbar, baseball-bat choke). For Judo counters, W (white) is the person countering and B (blue) is the original attacker. |
-| Shared placeholder board (`/branch-boards/*.svg`) | 16 | P2. Includes the Kesa Gatame and North-South anchors. |
+| Shared placeholder board (`/branch-boards/*.svg`) | 16 | **Now P1.** Since 2026-12-16 the app hides all `.svg` art (Geoffrey: too abstract to read), so these moves show no image. Replace the `.svg` `imageSrc` with the PNG once one is accepted. |
 | Old labelled Judo throw (`/throws/*.png`) | 17 moves (19 PNGs, incl. the v1 `ouchi-gari.png` and `seoi-nage.png`) | P3. Different style: portrait sketch with baked-in title text. When replaced, move the originals to `public/archive/throws/`. Never delete them. |
 | Dedicated on-style BJJ (`/bjj-side-control/*.png`) | 5 | P4. Keep. Each has a small Gemini sparkle mark bottom-right. `cross-grip-control.png` is no-gi on a blue mat and the grip reads as at the face, so a redo is recommended. |
 
-`public/position-fallbacks/` holds copies of the bjj-side-control PNGs plus position SVGs. `lib/image-utils.ts` shows the SVGs only when `imageSrc` is empty.
+`public/position-fallbacks/` holds copies of the bjj-side-control PNGs plus position SVGs. The app no longer shows any SVG (boards or position fallbacks); the files stay on disk.
 
 ## Style guide
 
@@ -56,7 +56,7 @@ Do NOT include any text, letters, labels, arrows, numbers, logos, patches, water
 
 ## Priority order
 
-P1 moves with no image (base positions first, so they can serve as same-family references) → P2 placeholder boards → P3 redo the labelled Judo throws → P4 optional redo of existing dedicated art.
+P1 moves showing no image (never had one, or had a now-hidden SVG board; base positions first) → P3 redo the labelled Judo throws → P4 optional redo of existing dedicated art.
 
 Sources for "moment to depict": each move's `setup` and `steps` in `data/moves.ts`, plus standard Kodokan/BJJ mechanics where the data is silent. Where the two disagree, the row says so, with a confidence %.
 
@@ -64,7 +64,7 @@ Sources for "moment to depict": each move's `setup` and `steps` in `data/moves.t
 
 W = white gi = the person doing the move. B = blue gi = partner. Grips assume right-handed.
 
-### P1 — no image
+### P1 — no image shown (none, or a hidden SVG board)
 
 | # | id | Move | Current image | Roles | Moment to depict | Check on the result |
 |---|---|---|---|---|---|---|
@@ -108,11 +108,6 @@ W = white gi = the person doing the move. B = blue gi = partner. Grips assume ri
 | 38 | `ashi-guruma` | Leg Wheel (Ashi Guruma) | none (auto fallback standing.svg) | tori: W, uke: B | W has turned in front of B. W's right leg is straight and placed across the front of B's right knee (higher than tai-otoshi). W's hands wheel B forward over the blocking leg; B pitches forward. | Straight leg across the KNEE (higher than tai-otoshi). |
 | 39 | `kosoto-gake` | Small Outer Hook (Kosoto Gake) | none (auto fallback standing.svg) | tori: W, uke: B | B steps back, all weight on the right heel. W follows close and hooks the back of B's right heel with the sole of W's left foot, while W's hands and chest drive B backward over the hooked heel. | HOOK (not sweep) at the heel; W's chest driving. |
 | 40 | `sumi-gaeshi` | Corner Reversal (Sumi Gaeshi) | none (auto fallback standing.svg) | tori: W, uke: B | B is squatting low and square. W has sat down close to W's own heel and is rolling back, W's right instep behind B's left knee/inner thigh, hands pulling B forward. B is lifted over W's shoulder. | W sitting/rolling back; instep behind B's KNEE; B over the shoulder. |
-
-### P2 — placeholder board
-
-| # | id | Move | Current image | Roles | Moment to depict | Check on the result |
-|---|---|---|---|---|---|---|
 | 41 | `kesa-gatame` | Scarf Hold (Kesa Gatame) | placeholder board `/branch-boards/kesa-gatame-board.svg` | top: W, bottom: B | B lies flat on their back. W sits on the mat beside B's right side, facing B's head, W's right hip against B's ribs. W's right arm wraps around B's neck, W's left arm clamps B's right arm under W's armpit. W's legs spread wide: right leg forward bent, left leg back. W's chest presses B's chest. | W SITS beside B (not on knees); B's arm clamped under W's armpit. |
 | 42 | `north-south` | North-South | placeholder board `/branch-boards/north-south-board.svg` | top: W, bottom: B | B lies flat on their back. W lies on top head-to-toe: W's chest on B's chest, W's head toward B's belly, W's knees on the mat beyond B's head. W's arms are tight to B's sides, elbows blocking B's arms. | Bodies aligned head-to-toe in a straight line. |
 | 43 | `side-control-americana` | Side-Control Americana | placeholder board `/branch-boards/side-control-arm-attacks.svg` | top: W, bottom: B | B lies on their back, W in side control on B's right side, chest across B. B's far (left) arm is bent at 90 degrees, back of the hand flat on the mat beside B's head, palm up, forming an L that points toward B's head. W's left hand pins B's left wrist to the mat; W's right arm threads under B's left upper arm and grips W's own left wrist (figure-four). W lifts B's elbow slightly. | B's hand points toward B's HEAD, palm up; W grips own wrist. NOTE: the app data says 'near arm'; the standard side-control americana attacks the FAR arm (about 85% confident). Geoffrey to confirm which one to draw. |
