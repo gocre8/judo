@@ -8,7 +8,7 @@ export default function QuizPage() {
         <div>
           <h1>Quiz</h1>
           <p className="muted-label">
-            Test names, directions, and position-to-reaction links.
+            Test positional decisions, names, directions, and position-to-reaction links.
           </p>
         </div>
         <div className="quick-links">
@@ -24,6 +24,7 @@ export default function QuizPage() {
       <section className="detail-panel">
         <h3>What This Uses</h3>
         <ul className="unordered-list">
+          <li>Scenario prompts come from move decision views: position + opponent reaction, pick the response.</li>
           <li>Name prompts come from the move library.</li>
           <li>Direction prompts come from the Judo kuzushi fields.</li>
           <li>Flow prompts come from the position clusters and transition model.</li>

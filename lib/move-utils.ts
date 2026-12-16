@@ -88,3 +88,11 @@ export function getProgressSummary(progress: MoveProgressMap) {
     started: values.filter((entry) => entry.favorite || entry.studied).length,
   };
 }
+
+/** Moves that counter this one: explicit counteredByIds plus every move whose counterToIds lists it. */
+export function getCounteredByIds(move: Move, allMoves: Move[]) {
+  const derived = allMoves
+    .filter((candidate) => candidate.counterToIds?.includes(move.id))
+    .map((candidate) => candidate.id);
+  return [...new Set([...(move.counteredByIds ?? []), ...derived])];
+}

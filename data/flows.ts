@@ -115,7 +115,7 @@ export const flowClusters: PositionFlowCluster[] = [
         practice: "Jiu-Jitsu",
         summary: "You have posture control and are waiting for the opponent's base or arm pattern to change.",
         tags: ["Bottom", "Guard", "Gi", "No-gi"],
-        moveIds: ["closed-guard", "scissor-sweep", "hip-bump-sweep", "butterfly-sweep", "triangle-choke", "closed-guard-armbar"],
+        moveIds: ["closed-guard", "scissor-sweep", "hip-bump-sweep", "triangle-choke", "closed-guard-armbar"],
       },
       {
         id: "bjj-situp-lane",
@@ -134,6 +134,22 @@ export const flowClusters: PositionFlowCluster[] = [
         moveIds: ["triangle-choke", "closed-guard-armbar"],
       },
       {
+        id: "bjj-posted-arm",
+        label: "Posted arm on hip bump",
+        practice: "Jiu-Jitsu",
+        summary: "The hip bump is stopped by a posted hand or a forward drive; the arm or neck is now exposed.",
+        tags: ["Bottom", "Arm isolation"],
+        moveIds: ["guard-kimura", "guillotine-choke"],
+      },
+      {
+        id: "bjj-stacked-triangle",
+        label: "Triangle stacked",
+        practice: "Jiu-Jitsu",
+        summary: "The opponent postures and stacks before the triangle is tight, but one arm stays trapped.",
+        tags: ["Bottom", "Arm isolation"],
+        moveIds: ["omoplata"],
+      },
+      {
         id: "bjj-top-after-sweep",
         label: "Top after sweep",
         practice: "Jiu-Jitsu",
@@ -150,14 +166,6 @@ export const flowClusters: PositionFlowCluster[] = [
         label: "Scissor sweep to top",
         kind: "attack",
         moveId: "scissor-sweep",
-      },
-      {
-        fromNodeId: "bjj-closed-guard-bottom",
-        toNodeId: "bjj-top-after-sweep",
-        trigger: "The butterfly hook is in place and the arm scoop gets underneath the shoulder line.",
-        label: "Butterfly sweep to top",
-        kind: "attack",
-        moveId: "butterfly-sweep",
       },
       {
         fromNodeId: "bjj-closed-guard-bottom",
@@ -197,6 +205,30 @@ export const flowClusters: PositionFlowCluster[] = [
         trigger: "The finish is not there but you still have angle and posture control.",
         label: "Rebuild the closed-guard shell",
         kind: "recovery",
+      },
+      {
+        fromNodeId: "bjj-situp-lane",
+        toNodeId: "bjj-posted-arm",
+        trigger: "The opponent posts a hand on the mat to stop the hip bump.",
+        label: "Kimura the posted arm",
+        kind: "transition",
+        moveId: "guard-kimura",
+      },
+      {
+        fromNodeId: "bjj-situp-lane",
+        toNodeId: "bjj-posted-arm",
+        trigger: "The opponent drives forward into you to stop the hip bump.",
+        label: "Guillotine the forward lean",
+        kind: "transition",
+        moveId: "guillotine-choke",
+      },
+      {
+        fromNodeId: "bjj-arm-split",
+        toNodeId: "bjj-stacked-triangle",
+        trigger: "The triangle is defended by posture and the arm stays isolated.",
+        label: "Switch to omoplata",
+        kind: "transition",
+        moveId: "omoplata",
       },
     ],
   },
@@ -838,6 +870,102 @@ export const flowClusters: PositionFlowCluster[] = [
         moveId: "kesa-gatame",
       },
     ],
+  },
+  {
+    id: "judo-kaeshi-waza-chain",
+    title: "Judo Counter-Throw Chain (Kaeshi-waza)",
+    practice: "Judo",
+    summary: "Uke attacks; tori reads the attack and counters with a kaeshi or sukashi technique instead of only blocking.",
+    rootNodeId: "judo-uke-attacks",
+    nodes: [
+      { id: "judo-uke-attacks", label: "Uke commits to an attack", practice: "Judo", summary: "Uke turns in or reaches with a leg; tori's balance is intact.", moveIds: ["uchi-mata", "osoto-gari", "deashi-harai", "kouchi-gari", "ouchi-gari", "harai-goshi", "o-goshi"] },
+      { id: "judo-counter-leg", label: "Leg-attack counter", practice: "Judo", summary: "Tori counters a reap or sweep with the same or a mirrored leg action.", moveIds: ["osoto-gaeshi", "tsubame-gaeshi", "kouchi-gaeshi", "ouchi-gaeshi"] },
+      { id: "judo-counter-void", label: "Void the attack (sukashi)", practice: "Judo", summary: "Tori removes the target leg so uke's attack hits air, then throws forward.", moveIds: ["uchi-mata-sukashi"] },
+      { id: "judo-counter-hip", label: "Hip-throw counter", practice: "Judo", summary: "Tori drops the hips behind uke's hip entry and lifts or shifts across.", moveIds: ["ushiro-goshi", "utsuri-goshi", "harai-goshi-gaeshi"] }
+    ],
+    edges: [
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-void", trigger: "Uke turns in for uchi-mata and reaches between your legs.", label: "Uchi-mata-sukashi", kind: "attack", moveId: "uchi-mata-sukashi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-leg", trigger: "Uke reaps with osoto-gari without fully breaking your balance.", label: "Osoto-gaeshi", kind: "attack", moveId: "osoto-gaeshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-leg", trigger: "Uke attacks the foot with deashi- or okuriashi-harai.", label: "Tsubame-gaeshi", kind: "attack", moveId: "tsubame-gaeshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-leg", trigger: "Uke reaps with kouchi-gari.", label: "Kouchi-gaeshi", kind: "attack", moveId: "kouchi-gaeshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-leg", trigger: "Uke reaps with ouchi-gari.", label: "Ouchi-gaeshi", kind: "attack", moveId: "ouchi-gaeshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-hip", trigger: "Uke turns in for harai-goshi and the sweeping leg is in the air.", label: "Harai-goshi-gaeshi", kind: "attack", moveId: "harai-goshi-gaeshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-hip", trigger: "Uke enters a hip throw (harai-goshi / ouchi) and tori's hips are behind uke's.", label: "Ushiro-goshi", kind: "attack", moveId: "ushiro-goshi" },
+      { fromNodeId: "judo-uke-attacks", toNodeId: "judo-counter-hip", trigger: "Uke enters koshi-guruma or harai-goshi and tori can lift and step across.", label: "Utsuri-goshi", kind: "attack", moveId: "utsuri-goshi" },
+      { fromNodeId: "judo-counter-leg", toNodeId: "judo-uke-attacks", trigger: "The counter is mistimed and uke recovers.", label: "Reset grips", kind: "recovery" }
+    ]
+  },
+  {
+    id: "judo-small-reap-renraku-chain",
+    title: "Judo Small-Reap Combination Chain",
+    practice: "Judo",
+    summary: "Small inner/outer reaps make uke step; the step direction chooses the follow-up throw.",
+    rootNodeId: "judo-small-reap-threat",
+    nodes: [
+      { id: "judo-small-reap-threat", label: "Small-reap threat", practice: "Judo", summary: "Tori attacks kouchi-gari convincingly enough that uke must move a foot.", moveIds: ["kouchi-gari", "kosoto-gari"] },
+      { id: "judo-uke-recovers-forward", label: "Uke steps back then recovers forward", practice: "Judo", summary: "After escaping the reap, uke's weight comes back forward into tori.", moveIds: ["seoi-nage"] },
+      { id: "judo-uke-retreats", label: "Uke keeps retreating", practice: "Judo", summary: "Uke steps back and weight stays on the heels.", moveIds: ["ouchi-gari", "kosoto-gari"] },
+      { id: "judo-uke-forward-loaded", label: "Uke loaded forward on the toes", practice: "Judo", summary: "The reaps have pushed uke to brace forward.", moveIds: ["uchi-mata"] }
+    ],
+    edges: [
+      { fromNodeId: "judo-small-reap-threat", toNodeId: "judo-uke-recovers-forward", trigger: "Uke pulls the reaped foot back, then comes forward to recover.", label: "Kouchi-gari into seoi-nage", kind: "attack", moveId: "seoi-nage" },
+      { fromNodeId: "judo-small-reap-threat", toNodeId: "judo-uke-retreats", trigger: "Uke steps back from kouchi and stays heavy on the heels.", label: "Kouchi-gari into ouchi-gari", kind: "attack", moveId: "ouchi-gari" },
+      { fromNodeId: "judo-small-reap-threat", toNodeId: "judo-uke-retreats", trigger: "Uke lifts the reaped foot and the outside of the other heel is exposed.", label: "Kouchi-gari into kosoto-gari", kind: "attack", moveId: "kosoto-gari" },
+      { fromNodeId: "judo-uke-retreats", toNodeId: "judo-uke-forward-loaded", trigger: "Uke braces forward against the back-reap.", label: "Ouchi-gari into uchi-mata", kind: "attack", moveId: "uchi-mata" },
+      { fromNodeId: "judo-uke-forward-loaded", toNodeId: "judo-uke-retreats", trigger: "Uchi-mata is blocked by uke dropping the hips.", label: "Uchi-mata into ouchi-gari", kind: "transition", moveId: "ouchi-gari" }
+    ]
+  },
+  {
+    id: "bjj-escape-to-offense-loop",
+    title: "BJJ Escape-To-Offense Loop",
+    practice: "Jiu-Jitsu",
+    summary: "Escapes do not end at guard: the elbow escape lands in half guard, which feeds butterfly hooks and a sweep back to top.",
+    rootNodeId: "bjj-loop-mount-bottom",
+    nodes: [
+      { id: "bjj-loop-mount-bottom", label: "Mount bottom", practice: "Jiu-Jitsu", summary: "Pinned under mount, frames up.", moveIds: ["elbow-escape", "upa-escape"] },
+      { id: "bjj-loop-half-guard", label: "Half guard recovered", practice: "Jiu-Jitsu", summary: "One leg recovered; on the side, underhook fight starts.", moveIds: ["half-guard-bottom"] },
+      { id: "bjj-loop-butterfly", label: "Butterfly hooks in", practice: "Jiu-Jitsu", summary: "Second leg recovered as a hook; sitting up.", moveIds: ["butterfly-sweep"] },
+      { id: "bjj-loop-top", label: "Back on top", practice: "Jiu-Jitsu", summary: "Sweep completed; top position.", moveIds: ["mount", "side-control"] }
+    ],
+    edges: [
+      { fromNodeId: "bjj-loop-mount-bottom", toNodeId: "bjj-loop-half-guard", trigger: "The mount is too wide to upa but one knee can be made light.", label: "Elbow escape to half guard", kind: "recovery", moveId: "elbow-escape" },
+      { fromNodeId: "bjj-loop-half-guard", toNodeId: "bjj-loop-butterfly", trigger: "The second knee comes inside and you can sit up on an underhook.", label: "Insert butterfly hooks", kind: "transition", moveId: "butterfly-sweep" },
+      { fromNodeId: "bjj-loop-butterfly", toNodeId: "bjj-loop-top", trigger: "The arm scoop gets under the shoulder and the hook can lift.", label: "Butterfly sweep to top", kind: "attack", moveId: "butterfly-sweep" },
+      { fromNodeId: "bjj-loop-mount-bottom", toNodeId: "bjj-loop-top", trigger: "The arm and foot on one side are trapped.", label: "Upa reversal", kind: "attack", moveId: "upa-escape" }
+    ]
+  },
+  {
+    id: "bjj-knee-on-belly-attack-chain",
+    title: "BJJ Knee-On-Belly Attack Chain",
+    practice: "Jiu-Jitsu",
+    summary: "Knee-on-belly pressure forces the bottom player to push; the push opens the armbar or choke.",
+    rootNodeId: "bjj-kob-pressure",
+    nodes: [
+      { id: "bjj-kob-pressure", label: "Knee-on-belly pressure", practice: "Jiu-Jitsu", summary: "Knee across the torso, far collar or far arm controlled.", moveIds: ["knee-on-belly"] },
+      { id: "bjj-kob-arm-push", label: "Bottom pushes the knee", practice: "Jiu-Jitsu", summary: "Arms extend to push the knee or hips away.", moveIds: ["kob-far-side-armbar"] },
+      { id: "bjj-kob-collar", label: "Collar grips set", practice: "Jiu-Jitsu", summary: "Both hands in the collar (gi).", moveIds: ["baseball-bat-choke"] },
+      { id: "bjj-kob-mount", label: "Mount", practice: "Jiu-Jitsu", summary: "Bottom turns away; climb over.", moveIds: ["mount"] }
+    ],
+    edges: [
+      { fromNodeId: "bjj-kob-pressure", toNodeId: "bjj-kob-arm-push", trigger: "The bottom player pushes your knee with the far arm.", label: "Far-side armbar", kind: "attack", moveId: "kob-far-side-armbar" },
+      { fromNodeId: "bjj-kob-pressure", toNodeId: "bjj-kob-arm-push", trigger: "The bottom player pushes away with the near arm extended.", label: "Near-side straight armbar", kind: "attack", moveId: "side-control-straight-armbar" },
+      { fromNodeId: "bjj-kob-pressure", toNodeId: "bjj-kob-collar", trigger: "Both collar grips land while the knee keeps them flat.", label: "Baseball-bat choke", kind: "attack", moveId: "baseball-bat-choke" },
+      { fromNodeId: "bjj-kob-pressure", toNodeId: "bjj-kob-mount", trigger: "The bottom player turns away and the hip line opens.", label: "Climb to mount", kind: "transition", moveId: "mount" }
+    ]
+  },
+  {
+    id: "judo-tachi-to-newaza-chain",
+    title: "Judo Throw-To-Groundwork Transitions",
+    practice: "Judo",
+    summary: "Keep the grip through the landing and go straight into a lock or pin.",
+    rootNodeId: "judo-throw-landing",
+    nodes: [
+      { id: "judo-throw-landing", label: "Throw lands without ippon", practice: "Judo", summary: "Uke lands on the side or back; tori still holds the sleeve.", moveIds: ["tomoe-nage"] },
+      { id: "judo-transition-arm", label: "Arm still gripped", practice: "Judo", summary: "Grip above the elbow is kept through the fall.", moveIds: ["juji-gatame"] }
+    ],
+    edges: [
+      { fromNodeId: "judo-throw-landing", toNodeId: "judo-transition-arm", trigger: "Tomoe-nage lands with the sleeve grip above the elbow still held.", label: "Roll into juji-gatame", kind: "attack", moveId: "juji-gatame" }
+    ]
   },
 ];
 

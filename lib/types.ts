@@ -127,8 +127,13 @@ export type Move = {
   safetyNotes: string[];
   keyPrinciples: string[];
   setupForIds?: string[];
-  followUpIds?: string[];
+  /** Moves that lead into this one (shown as "Follows from"). */
+  followsFromIds?: string[];
+  /** Moves this one counters (shown as "Counters"). */
   counterToIds?: string[];
+  /** Follow-ups to try when this move is defended (shown as "If defended, look for"). */
+  ifDefendedIds?: string[];
+  /** Real counters to this move. Usually derived from other moves' counterToIds; list here only extras. */
   counteredByIds?: string[];
   worksWellWithIds?: string[];
   relatedMoveIds: string[];

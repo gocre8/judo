@@ -1,16 +1,44 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MoveActions } from "@/components/MoveActions";
-import { MoveImage } from "@/components/MoveImage";
 import { MoveNotes } from "@/components/MoveNotes";
 import { TechniqueDiagram } from "@/components/TechniqueDiagram";
 import { moveMap, moves } from "@/data/moves";
 import { getMovePracticeLabel } from "@/lib/practice-utils";
+import { getCounteredByIds } from "@/lib/move-utils";
+import { formatNameBreakdown } from "@/lib/judo-terms";
+import { getBjjScore } from "@/lib/bjj-scoring";
 import { DecisionCue, KuzushiDirection, MoveResource } from "@/lib/types";
 
 type MovePageProps = {
   params: Promise<{ id: string }>;
 };
+
+/** Parses a YouTube start time ("66", "66s", "1m6s", "1h2m3s") into whole seconds. */
+function parseYouTubeStart(value: string | null) {
+  if (!value) {
+    return null;
+  }
+
+  if (/^\d+$/.test(value)) {
+    return Number(value) || null;
+  }
+
+  const match = value.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  if (!match || !match[0]) {
+    return null;
+  }
+
+  const seconds =
+    Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0);
+  return seconds || null;
+}
+
+function buildYouTubeEmbedUrl(id: string, url: URL) {
+  const start = parseYouTubeStart(url.searchParams.get("t") ?? url.searchParams.get("start"));
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${id}`;
+  return start ? `${embedUrl}?start=${start}` : embedUrl;
+}
 
 function getYouTubeEmbedUrl(resource: MoveResource) {
   if (resource.kind !== "video") {
@@ -23,12 +51,12 @@ function getYouTubeEmbedUrl(resource: MoveResource) {
 
     if (host === "youtu.be") {
       const id = url.pathname.slice(1);
-      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+      return id ? buildYouTubeEmbedUrl(id, url) : null;
     }
 
     if (host === "youtube.com" || host === "m.youtube.com") {
       const id = url.searchParams.get("v");
-      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+      return id ? buildYouTubeEmbedUrl(id, url) : null;
     }
   } catch {
     return null;
@@ -113,15 +141,17 @@ export default async function MovePage({ params }: MovePageProps) {
   const seenConnectionIds = new Set<string>();
   const fromPositionMoves = getUniqueRelatedMoves(move.fromPositionIds, seenConnectionIds);
   const setupMoves = getUniqueRelatedMoves(move.setupForIds, seenConnectionIds);
-  const followUpMoves = getUniqueRelatedMoves(move.followUpIds, seenConnectionIds);
+  const followUpMoves = getUniqueRelatedMoves(move.followsFromIds, seenConnectionIds);
   const counterToMoves = getUniqueRelatedMoves(move.counterToIds, seenConnectionIds);
-  const counteredByMoves = getUniqueRelatedMoves(move.counteredByIds, seenConnectionIds);
+  const ifDefendedMoves = getUniqueRelatedMoves(move.ifDefendedIds, seenConnectionIds);
+  const counteredByMoves = getUniqueRelatedMoves(getCounteredByIds(move, moves), seenConnectionIds);
   const worksWellWithMoves = getUniqueRelatedMoves(move.worksWellWithIds, seenConnectionIds);
   const alternativeMoves = getUniqueRelatedMoves(move.alternativeMoveIds, seenConnectionIds);
   const relatedMoves = getUniqueRelatedMoves(move.relatedMoveIds, seenConnectionIds);
   const embeddedVideo = move.resources.find((resource) => getYouTubeEmbedUrl(resource));
   const practice = move.practice ?? "Judo";
   const practiceLabel = getMovePracticeLabel(move);
+  const bjjScore = getBjjScore(move);
   const kuzushiArrow = practice === "Judo" ? getKuzushiArrow(move.primaryKuzushiDirection) : null;
   const secondaryKuzushiArrow =
     practice === "Judo" ? getKuzushiArrow(move.secondaryKuzushiDirection) : null;
@@ -133,6 +163,7 @@ export default async function MovePage({ params }: MovePageProps) {
     setupMoves.length > 0 ||
     followUpMoves.length > 0 ||
     counterToMoves.length > 0 ||
+    ifDefendedMoves.length > 0 ||
     counteredByMoves.length > 0 ||
     worksWellWithMoves.length > 0;
 
@@ -162,7 +193,19 @@ export default async function MovePage({ params }: MovePageProps) {
               ) : null}
             </div>
             <p className="muted-label">{move.japaneseName}</p>
+            {formatNameBreakdown(move.japaneseName) ? (
+              <p className="name-breakdown">{formatNameBreakdown(move.japaneseName)}</p>
+            ) : null}
             <p className="muted-label">{practiceLabel} · {move.section} · {move.family}</p>
+            {bjjScore ? (
+              <p className="bjj-score">
+                <span className="bjj-score__points">{bjjScore.points} pts</span>
+                <span>
+                  BJJ (IBJJF): {bjjScore.scoredAs}
+                  {bjjScore.note ? ` — ${bjjScore.note}` : ""}
+                </span>
+              </p>
+            ) : null}
           </div>
           <div className="detail-hero__nav" aria-label="Move navigation">
             <Link className="chip detail-hero__nav-button" href={`/moves/${previousMove.id}`} aria-label={`Previous move: ${previousMove.name}`}>
@@ -184,8 +227,6 @@ export default async function MovePage({ params }: MovePageProps) {
 
       <section className="detail-grid">
         <div className="section">
-          <MoveImage move={move} variant="detail" />
-
           <article className="detail-panel">
             <h3>Setup</h3>
             <p>{move.setup}</p>
@@ -329,9 +370,21 @@ export default async function MovePage({ params }: MovePageProps) {
                 </div>
               </div>
             ) : null}
-            {counteredByMoves.length > 0 ? (
+            {ifDefendedMoves.length > 0 ? (
               <div className="connection-group">
                 <strong>If defended, look for</strong>
+                <div className="quick-links connection-links">
+                  {ifDefendedMoves.map((relatedMove) => (
+                    <Link key={relatedMove.id} className="chip" href={`/moves/${relatedMove.id}`}>
+                      {relatedMove.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {counteredByMoves.length > 0 ? (
+              <div className="connection-group">
+                <strong>Countered by</strong>
                 <div className="quick-links connection-links">
                   {counteredByMoves.map((relatedMove) => (
                     <Link key={relatedMove.id} className="chip" href={`/moves/${relatedMove.id}`}>

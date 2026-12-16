@@ -5,6 +5,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Judo / Jiujitsu Study",
   description: "Personal judo and jiujitsu study tool.",
+  // Private study tool: ask search engines not to list it (people with the link can still open it).
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

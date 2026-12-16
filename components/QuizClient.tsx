@@ -1,27 +1,96 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { flowClusters } from "@/data/flows";
 import { moveMap, moves } from "@/data/moves";
+import type { DecisionBranch } from "@/lib/types";
+import { getMovePracticeLabel } from "@/lib/practice-utils";
 
 type QuizQuestion = {
   id: string;
-  kind: "name" | "direction" | "flow";
+  kind: "name" | "direction" | "flow" | "scenario";
   prompt: string;
   answer: string;
   moveId?: string;
   flowClusterId?: string;
+  context?: string;
+  options?: string[];
+  explanation?: string;
 };
 
 type QuizMode = "all" | QuizQuestion["kind"];
+
+const quizModes: [QuizMode, string][] = [
+  ["all", "All"],
+  ["scenario", "Scenarios"],
+  ["name", "Names"],
+  ["direction", "Directions"],
+  ["flow", "Flows"],
+];
 
 function shuffle<T>(items: T[]) {
   return [...items].sort(() => Math.random() - 0.5);
 }
 
-function buildQuizQuestions() {
+function branchAnswer(branch: DecisionBranch) {
+  return branch.action;
+}
+
+function buildScenarioQuestions() {
   const questions: QuizQuestion[] = [];
+  const answersByPractice = new Map<string, DecisionBranch[]>();
+
+  for (const move of moves) {
+    for (const branch of move.decisionView?.branches ?? []) {
+      const pool = answersByPractice.get(getMovePracticeLabel(move)) ?? [];
+      pool.push(branch);
+      answersByPractice.set(getMovePracticeLabel(move), pool);
+    }
+  }
+
+  for (const move of moves) {
+    const view = move.decisionView;
+
+    if (!view) {
+      continue;
+    }
+
+    view.branches.forEach((branch, index) => {
+      const answer = branchAnswer(branch);
+      const siblings = view.branches.filter((_, i) => i !== index);
+      const others = shuffle(answersByPractice.get(getMovePracticeLabel(move)) ?? []);
+      const distractors: string[] = [];
+      const usedMoveIds = new Set(branch.moveId ? [branch.moveId] : []);
+
+      for (const candidate of [...shuffle(siblings), ...others]) {
+        if (distractors.length === 3) break;
+        const option = branchAnswer(candidate);
+        // Skip duplicates and options naming the same move as another choice (would be ambiguous).
+        if (option === answer || distractors.includes(option)) continue;
+        if (candidate.moveId && usedMoveIds.has(candidate.moveId)) continue;
+        if (candidate.moveId) usedMoveIds.add(candidate.moveId);
+        distractors.push(option);
+      }
+
+      questions.push({
+        id: `scenario-${move.id}-${index}`,
+        kind: "scenario",
+        context: `${move.name} · ${view.fromPosition}`,
+        prompt: `${branch.trigger} What do you do?`,
+        answer,
+        options: shuffle([answer, ...distractors]),
+        explanation: branch.leadsTo ? `Leads to: ${branch.leadsTo}` : undefined,
+        moveId: branch.moveId ?? move.id,
+      });
+    });
+  }
+
+  return questions;
+}
+
+function buildQuizQuestions() {
+  const questions: QuizQuestion[] = [...buildScenarioQuestions()];
 
   for (const move of moves) {
     questions.push({
@@ -70,16 +139,34 @@ function buildQuizQuestions() {
 }
 
 export function QuizClient() {
-  const allQuestions = useMemo(() => buildQuizQuestions(), []);
+  // Shuffle only in the browser so server and client HTML match on hydration.
+  const [allQuestions, setAllQuestions] = useState<QuizQuestion[] | null>(null);
+  useEffect(() => setAllQuestions(buildQuizQuestions()), []);
   const [mode, setMode] = useState<QuizMode>("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [score, setScore] = useState({ right: 0, total: 0 });
   const questions = useMemo(
-    () => (mode === "all" ? allQuestions : allQuestions.filter((question) => question.kind === mode)),
+    () =>
+      !allQuestions
+        ? []
+        : mode === "all"
+          ? allQuestions
+          : allQuestions.filter((question) => question.kind === mode),
     [allQuestions, mode],
   );
 
   const current = questions[currentIndex];
+
+  if (!allQuestions) {
+    return (
+      <section className="detail-panel quiz-card">
+        <h3>Memory Check</h3>
+        <p className="muted-label">Shuffling questions…</p>
+      </section>
+    );
+  }
 
   if (!current) {
     return (
@@ -100,7 +187,9 @@ export function QuizClient() {
               ? "Name quiz"
               : current.kind === "direction"
                 ? "Direction quiz"
-                : "Flow quiz"}
+                : current.kind === "scenario"
+                  ? `Scenario quiz${score.total ? ` · ${score.right}/${score.total} correct` : ""}`
+                  : "Flow quiz"}
           </p>
         </div>
         <span className="chip">
@@ -109,60 +198,66 @@ export function QuizClient() {
       </div>
 
       <div className="toggle-row" aria-label="Quiz mode">
-        <button
-          type="button"
-          className={mode === "all" ? "action-pill" : "toggle-button"}
-          onClick={() => {
-            setMode("all");
-            setCurrentIndex(0);
-            setRevealed(false);
-          }}
-        >
-          All
-        </button>
-        <button
-          type="button"
-          className={mode === "name" ? "action-pill" : "toggle-button"}
-          onClick={() => {
-            setMode("name");
-            setCurrentIndex(0);
-            setRevealed(false);
-          }}
-        >
-          Names
-        </button>
-        <button
-          type="button"
-          className={mode === "direction" ? "action-pill" : "toggle-button"}
-          onClick={() => {
-            setMode("direction");
-            setCurrentIndex(0);
-            setRevealed(false);
-          }}
-        >
-          Directions
-        </button>
-        <button
-          type="button"
-          className={mode === "flow" ? "action-pill" : "toggle-button"}
-          onClick={() => {
-            setMode("flow");
-            setCurrentIndex(0);
-            setRevealed(false);
-          }}
-        >
-          Flows
-        </button>
+        {quizModes.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={mode === value ? "action-pill" : "toggle-button"}
+            onClick={() => {
+              setMode(value);
+              setCurrentIndex(0);
+              setRevealed(false);
+              setPicked(null);
+              setScore({ right: 0, total: 0 });
+            }}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className="quiz-card__prompt">
+        {current.context ? <p className="muted-label">{current.context}</p> : null}
         <p>{current.prompt}</p>
       </div>
 
+      {current.options ? (
+        <div className="quiz-options">
+          {current.options.map((option) => {
+            const state = !picked
+              ? ""
+              : option === current.answer
+                ? " quiz-option--correct"
+                : option === picked
+                  ? " quiz-option--wrong"
+                  : "";
+            return (
+              <button
+                key={option}
+                type="button"
+                className={`quiz-option${state}`}
+                disabled={Boolean(picked)}
+                onClick={() => {
+                  setPicked(option);
+                  setRevealed(true);
+                  setScore((value) => ({
+                    right: value.right + (option === current.answer ? 1 : 0),
+                    total: value.total + 1,
+                  }));
+                }}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       {revealed ? (
         <div className="quiz-card__answer">
-          <strong>Answer</strong>
+          <strong>{picked ? (picked === current.answer ? "Correct" : "Not quite") : "Answer"}</strong>
           <p>{current.answer}</p>
+          {current.explanation ? <p className="muted-label">{current.explanation}</p> : null}
           <div className="quick-links">
             {current.moveId ? (
               <Link className="text-link" href={`/moves/${current.moveId}`}>
@@ -179,19 +274,22 @@ export function QuizClient() {
       ) : null}
 
       <div className="quick-links">
-        <button
-          type="button"
-          className="action-pill"
-          onClick={() => setRevealed((value) => !value)}
-        >
-          {revealed ? "Hide answer" : "Show answer"}
-        </button>
+        {current.options ? null : (
+          <button
+            type="button"
+            className="action-pill"
+            onClick={() => setRevealed((value) => !value)}
+          >
+            {revealed ? "Hide answer" : "Show answer"}
+          </button>
+        )}
         <button
           type="button"
           className="action-pill action-pill--ghost"
           onClick={() => {
             setCurrentIndex((value) => (value + 1) % questions.length);
             setRevealed(false);
+            setPicked(null);
           }}
         >
           Next question

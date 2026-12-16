@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { MoveImage } from "@/components/MoveImage";
-import { moveMap } from "@/data/moves";
+import { moveMap, moves } from "@/data/moves";
 import { getMoveFlowClusters } from "@/lib/flow-utils";
 import { getMovePracticeLabel } from "@/lib/practice-utils";
+import { getCounteredByIds } from "@/lib/move-utils";
+import { formatNameBreakdown } from "@/lib/judo-terms";
+import { getBjjScore } from "@/lib/bjj-scoring";
 import { KuzushiDirection, Move, UserMoveProgress } from "@/lib/types";
 
 type MoveCardProps = {
@@ -16,9 +19,10 @@ function getConnectionPreview(move: Move) {
   const groups = [
     { label: "From", ids: move.fromPositionIds ?? [] },
     { label: "Sets up", ids: move.setupForIds ?? [] },
-    { label: "Follows", ids: move.followUpIds ?? [] },
+    { label: "Follows", ids: move.followsFromIds ?? [] },
     { label: "Counters", ids: move.counterToIds ?? [] },
-    { label: "If defended", ids: move.counteredByIds ?? [] },
+    { label: "If defended", ids: move.ifDefendedIds ?? [] },
+    { label: "Countered by", ids: getCounteredByIds(move, moves) },
     { label: "Works with", ids: move.worksWellWithIds ?? [] },
   ]
     .map((group) => ({
@@ -109,7 +113,13 @@ export function MoveCard({ move, progress, activeFlowClusterId }: MoveCardProps)
             ) : null}
           </div>
           <p className="muted-label">{move.japaneseName}</p>
-          <p className="muted-label">{practiceLabel} · {move.family}</p>
+          {formatNameBreakdown(move.japaneseName) ? (
+            <p className="name-breakdown">{formatNameBreakdown(move.japaneseName)}</p>
+          ) : null}
+          <p className="muted-label">
+            {practiceLabel} · {move.family}
+            {getBjjScore(move) ? <span className="bjj-score__points bjj-score__points--small">{getBjjScore(move)?.points} pts</span> : null}
+          </p>
         </div>
         <div className="pill-row" aria-label="Progress markers">
           {progress?.favorite ? <span>Favorite</span> : null}

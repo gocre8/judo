@@ -10,7 +10,7 @@ function getPractice(move: Move) {
 }
 
 export function hasDedicatedMoveImage(move: Move) {
-  return Boolean(move.imageSrc);
+  return Boolean(move.imageSrc && !isAbstractPlaceholder(move.imageSrc));
 }
 
 export function getPositionFallbackImage(move: Move): PositionFallbackImage | null {
@@ -91,8 +91,14 @@ export function getPositionFallbackImage(move: Move): PositionFallbackImage | nu
   return null;
 }
 
+// Abstract SVG boards (branch boards and position fallbacks) were too hard to read
+// (Geoffrey, 2026-12-16), so they are no longer shown. Files are kept in public/.
+export function isAbstractPlaceholder(src?: string) {
+  return Boolean(src && src.endsWith(".svg"));
+}
+
 export function getEffectiveImage(move: Move) {
-  if (move.imageSrc) {
+  if (move.imageSrc && !isAbstractPlaceholder(move.imageSrc)) {
     return {
       src: move.imageSrc,
       label: `${move.japaneseName} illustration`,
@@ -102,7 +108,7 @@ export function getEffectiveImage(move: Move) {
 
   const fallback = getPositionFallbackImage(move);
 
-  if (!fallback) {
+  if (!fallback || isAbstractPlaceholder(fallback.src)) {
     return null;
   }
 
@@ -114,5 +120,5 @@ export function getEffectiveImage(move: Move) {
 }
 
 export function hasFallbackPositionImage(move: Move) {
-  return Boolean(!move.imageSrc && getPositionFallbackImage(move));
+  return getEffectiveImage(move)?.kind === "fallback";
 }

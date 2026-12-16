@@ -32,7 +32,7 @@ It is intentionally moving away from isolated move cards and toward:
 
 - `/library`: filtered move library with practice/category/difficulty/situation/training filters
 - `/flows`: shared flow clusters for Judo and BJJ decision chains
-- `/quiz`: study quiz modes for names, directions, and flows
+- `/quiz`: study quiz modes — scenarios (multiple-choice position + reaction → response, built from move decision views), names, directions, and flows
 - `/media`: media coverage audit for images and videos
 - `/progress`: progress summary using local browser state
 - `/guide`: lightweight orientation page

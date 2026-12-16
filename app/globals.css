@@ -975,6 +975,36 @@ p {
   gap: 8px;
 }
 
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option--correct {
+  border-color: #2f7d4a;
+  background: rgba(47, 125, 74, 0.1);
+}
+
+.quiz-option--wrong {
+  border-color: #b3412f;
+  background: rgba(179, 65, 47, 0.1);
+}
+
 .decision-branch {
   display: grid;
   gap: 6px;
@@ -1214,4 +1244,33 @@ p {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.name-breakdown {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.bjj-score {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.bjj-score__points {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bjj-score__points--small {
+  margin-left: 8px;
+  font-size: 0.7rem;
 }

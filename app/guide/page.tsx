@@ -8,6 +8,15 @@ export default function GuidePage() {
         <p className="muted-label">Reference notes for Judo and Jiu-Jitsu study, exports, connections, and direction cues.</p>
       </section>
 
+      <section className="detail-panel private-note">
+        <h3>Private Study Tool</h3>
+        <p>
+          This is a personal study app for me and a few friends I train with. Please don&apos;t repost or share it widely.
+          It is not a coaching resource: the notes and images are study aids, not checked instruction, so learn techniques
+          from a qualified instructor.
+        </p>
+      </section>
+
       <section className="guide-columns">
         <div className="guide-column">
           <section className="detail-panel">
@@ -65,6 +74,29 @@ export default function GuidePage() {
           </section>
 
           <section className="detail-panel">
+            <h3>BJJ Points (IBJJF)</h3>
+            <ul className="unordered-list">
+              <li><strong>4</strong> — Mount, or back control with both hooks in.</li>
+              <li><strong>3</strong> — Guard pass (to side control, north-south, kesa, and so on).</li>
+              <li><strong>2</strong> — Takedown, sweep from guard, or knee on belly.</li>
+              <li>Points count only after you hold the position for 3 seconds. Submissions win outright and score no points.</li>
+              <li>Moves that score show a points badge in the library and on the move page.</li>
+              <li>
+                Source: <a className="text-link" href="https://ibjjf.com/books-videos" target="_blank" rel="noreferrer">IBJJF rule book</a>. Kids and juvenile divisions use the same values.
+              </li>
+            </ul>
+          </section>
+
+          <section className="detail-panel">
+            <h3>Class Tips</h3>
+            <ul className="unordered-list">
+              <li>
+                <strong>Grip with your weak hand first, turning at the hips.</strong> Taking the first grip with the weak hand while the hips are turned protects you from being swept or thrown while you build your grips. (From class, December 2026.)
+              </li>
+            </ul>
+          </section>
+
+          <section className="detail-panel">
             <h3>Connections And Notes</h3>
             <ul className="unordered-list">
               <li><strong>Connects to</strong> is a generalized fallback bucket.</li>
@@ -72,6 +104,7 @@ export default function GuidePage() {
               <li><strong>Follows from</strong> means this move is often available after the listed move or reaction.</li>
               <li><strong>Counters</strong> means this move answers the other move.</li>
               <li><strong>If defended, look for</strong> means a failed or blocked attack may open those options.</li>
+              <li><strong>Countered by</strong> means the listed move answers this one (the reverse of Counters).</li>
               <li><strong>Works with</strong> means the moves pair well but are less directional.</li>
               <li><Link className="text-link" href="/progress#notes-export"><strong>Export notes</strong></Link> creates a readable Markdown file.</li>
               <li><strong>Backup JSON</strong> keeps the machine-readable browser backup for future restore work.</li>
