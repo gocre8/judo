@@ -1013,6 +1013,7 @@ export const moves: Move[] = [
     id: "closed-guard",
     practice: "Jiu-Jitsu",
     name: "Closed Guard",
+    imageSrc: "/moves/closed-guard.png",
     japaneseName: "Closed Guard",
     section: "Guard",
     family: "Closed guard",
