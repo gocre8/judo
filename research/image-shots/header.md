@@ -31,6 +31,15 @@ The house reference image is `public/bjj-side-control/paper-cutter-choke.png`.
 - **Never:** text, labels, numbers, arrows, logos, gi patches, watermarks, signatures. Gemini's sparkle mark in the corner gets cropped or cleaned off on export.
 - **Anatomy check:** 2 arms and 2 legs each, 5 fingers per hand, elbows and knees bend the right way, and it's clear whose limb is whose where the bodies overlap.
 
+## What we learned generating (2026-12-16)
+
+- **Account:** use only Geoffrey's personal Pro account (gocre8, `gemini.google.com/u/1/...`). The school Edu account is not Pro and runs out of image quota; that was the earlier "not working" problem. Pro downloads are 2720×1530 and showed no visible sparkle mark.
+- **Text prompts work for many positions** (Mount was accepted on the first try) but **not Side Control**: 4 attempts (text, text + style reference, a top-down pose sketch) all came back as the top man kneeling over the hips, parallel to the bottom man. Gemini ignored both the geometry text and the layout sketch.
+- **Photo restyle** ("make a simple vector version of this image") keeps the pose of the source photo; use it for moves that text can't get right. The source must be correctly licensed: e.g. Wikimedia Commons CC BY, or the ViCoS BJJ positions dataset (CC BY-NC-SA 4.0; local copy in `~/Desktop/judo throws/many small images for judo throw references/`, labels in `~/Desktop/judo throws/vicos-annotations.json`). ViCoS frames are tiny (~430×230) sparring stills; filter by keypoints, crop, upscale ×3 before uploading. Credit the source in `image-backlog.md`.
+- **Check the source pose at full size first.** A thumbnail of `Royce_Gracie_Demonstration_09.jpg` looked like side control; at full size it was ambiguous, and so was the restyle.
+- **UI quirks:** after choosing 16:9 in the aspect menu, click Send once and wait 10 s before checking: a second click hits Stop ("You stopped this response"). A chat can end with "ran out of tool calls for this turn"; start a new chat instead of retrying in it.
+- **Prompts name the figures "White" and "Blue";** Gemini doesn't know the W/B shorthand used in the table.
+
 ## Gemini workflow
 
 1. Use **gemini.google.com** signed in with the school (Pro) account. Choose the image-making tool or model on screen ("Create image" or an image-capable model in the picker; Google renames these often).

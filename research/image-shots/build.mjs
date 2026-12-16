@@ -15,7 +15,7 @@ const byId = Object.fromEntries(moves.map(m => [m.id, m]));
 const S = {
   // ---------- P1: no image (base positions first, they become references) ----------
   'side-control': ['top: W, bottom: B', `B lies flat on their back. W is perpendicular across B's chest, chest-to-chest, on W's knees and toes with hips low. W's head-side arm wraps under B's head; W's other arm blocks B's near hip. W's near knee is jammed against B's near hip, W's other knee against B's near shoulder/ear. B's near elbow is pinned.`, `W perpendicular, chest on chest; W NOT in mount; B's back flat.`],
-  'mount': ['top: W, bottom: B', `B lies flat on their back. W sits upright astride B's belly/lower ribs, knees on the mat high and tight to B's armpits, feet hooked lightly under B's thighs. W's hands are posted lightly on the mat beside B's head for base. B's elbows are tucked, hands framing on W's hips.`, `W's knees on the mat (not squatting on feet); W sits on ribs not hips.`],
+  'mount': ['top: W, bottom: B', `B lies flat on their back. W sits upright astride B's belly/lower ribs, knees on the mat high and tight to B's armpits, feet hooked lightly under B's thighs. W's hands rest on B's chest. B's elbows are tucked, hands pushing on W's hips.`, `W's knees on the mat (not squatting on feet). ACCEPTED 2026-12-16 (sits a little low, on the hips).`],
   'closed-guard': ['bottom: W, top: B', `W lies on their back with both legs wrapped around B's waist, ankles crossed behind B's back. B kneels upright between W's legs. W grips B's collar with one hand and B's sleeve at the wrist with the other, pulling B's posture forward and down.`, `Ankles crossed BEHIND B's back; B kneeling inside W's legs.`],
   'back-control': ['top/back: W, front: B', `Both sit on the mat, facing the same direction, B in front. W's chest is glued to B's back. W's arms are in a seatbelt: one arm over B's shoulder, the other under B's opposite armpit, hands clasped on B's chest. W's legs hook inside B's thighs with heels at B's inner knees (hooks in). W's head is tight beside B's head on the side of the under-arm.`, `Hooks INSIDE B's thighs, feet not crossed; seatbelt = one over, one under.`],
   'half-guard-bottom': ['bottom: W, top: B', `W lies on their side (not flat), facing B. B is on top, kneeling/posting over W. W's legs trap ONE of B's legs between W's knees (triangled at the shin/ankle). W has a deep underhook with the top arm under B's armpit, and the bottom arm frames against B's collarbone/neck. W's head is tucked low.`, `Exactly one of B's legs trapped; W on side, not flat.`],
@@ -134,13 +134,15 @@ for (const m of sorted) {
   const [roles, scene] = S[m.id];
   md += `\n### ${++n}. ${m.name} — \`${m.id}\`\n\n\`\`\`text\n${template(m, scene)}\n\`\`\`\n`;
 }
+// Gemini does not know the W/B shorthand: name the figures White and Blue.
+function named(t){ return t.replace(/\bW's\b/g, "White's").replace(/\bB's\b/g, "Blue's").replace(/\bW\b/g, 'White').replace(/\bB\b/g, 'Blue'); }
 function template(m, scene){
   const kind = m.practice==='Judo' ? 'judo' : 'Brazilian jiu-jitsu';
   return `Use the attached image ONLY as the style reference: same clean cartoon line art, black outlines, flat colors with soft shading, plain white mat and plain white background. Do not copy its pose.
 
 Draw a new instructional ${kind} illustration of "${m.name}"${m.jp!==m.name?` (${m.jp})`:''}.
-Two adult athletes: the one doing the technique wears a WHITE gi with a black belt; the partner wears a BLUE gi with a black belt. Both barefoot, short hair, neutral calm faces, no blood, no pain expressions.
-Exact moment to show: ${scene}
+Two adult men: White (the one doing the technique) wears a WHITE gi with a black belt; Blue (the partner) wears a BLUE gi with a black belt. Both barefoot, short hair, neutral calm faces, no blood, no pain expressions.
+Exact moment to show: ${named(scene)}
 Camera: side view at a slight downward angle, both full bodies in frame with a small margin, every hand and foot visible and anatomically correct (five fingers, two arms and two legs each).
 Format: 16:9 landscape.
 Do NOT include any text, letters, labels, arrows, numbers, logos, patches, watermarks, or signatures.`;
