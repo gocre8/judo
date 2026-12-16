@@ -1,6 +1,6 @@
 # Image Shot List and Gemini Prompts
 
-Goal: one accurate, consistently styled illustration for every move in `data/moves.ts`, saved as `public/moves/<move-id>.png`.
+Goal: one accurate, consistently styled illustration for every move (78: `data/moves.ts` core moves plus `data/moves-research.ts`), saved as `public/moves/<move-id>.png`. Set `imageSrc` in whichever file defines the move, and change only that line.
 
 Generated images are study visuals, not technical proof (see `image-backlog.md`). Every result gets checked against the "Check on the result" column before it is accepted.
 
@@ -10,7 +10,7 @@ This file is generated: edit `research/image-shots/shots.mjs` (scenes) or `resea
 
 | Current image | Moves | Notes |
 | --- | --- | --- |
-| None (shows an auto "Position art" fallback, or nothing) | 23 | P1, highest priority. |
+| None (shows an auto "Position art" fallback, or nothing) | 40 | P1, highest priority. 23 core moves plus the 17 research moves added 2026-12-16 (Judo counters, ashi-guruma, kosoto-gake, sumi-gaeshi, yoko-shiho-gatame, guard kimura, guillotine, omoplata, KOB far-side armbar, baseball-bat choke). For Judo counters, W (white) is the person countering and B (blue) is the original attacker. |
 | Shared placeholder board (`/branch-boards/*.svg`) | 16 | P2. Includes the Kesa Gatame and North-South anchors. |
 | Old labelled Judo throw (`/throws/*.png`) | 17 moves (19 PNGs, incl. the v1 `ouchi-gari.png` and `seoi-nage.png`) | P3. Different style: portrait sketch with baked-in title text. When replaced, move the originals to `public/archive/throws/`. Never delete them. |
 | Dedicated on-style BJJ (`/bjj-side-control/*.png`) | 5 | P4. Keep. Each has a small Gemini sparkle mark bottom-right. `cross-grip-control.png` is no-gi on a blue mat and the grip reads as at the face, so a redo is recommended. |
