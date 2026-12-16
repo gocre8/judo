@@ -60,6 +60,11 @@ export type DecisionCue =
   | "transition";
 
 export type DecisionBranch = {
+  /** "defender" = the other player's answer; missing = attacker (the protagonist). */
+  side?: "attacker" | "defender";
+  /** Research confidence %, when the item came from a research doc. */
+  confidence?: number;
+  source?: string;
   cue?: DecisionCue;
   trigger: string;
   action: string;
@@ -87,6 +92,11 @@ export type PositionFlowNode = {
 };
 
 export type PositionFlowEdge = {
+  /** "defender" = the other player's answer; missing = attacker (the protagonist). */
+  side?: "attacker" | "defender";
+  /** Research confidence %, when the item came from a research doc. */
+  confidence?: number;
+  source?: string;
   fromNodeId: string;
   toNodeId: string;
   trigger: string;
