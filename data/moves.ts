@@ -3382,6 +3382,7 @@ const coreMoves: Move[] = [
     practice: "Jiu-Jitsu",
     name: "Upa Escape",
     japaneseName: "Upa Escape",
+    imageSrc: "/moves/upa-escape.png",
     section: "Escapes",
     family: "Mount escapes",
     category: "Escape",
