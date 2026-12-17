@@ -1,0 +1,12 @@
+# Accepted move images (done-log)
+
+Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
+
+| moveId | path | note |
+|---|---|---|
+| mount | /moves/mount.png | imageSrc already set (e97ef04). Gemini text prompt. White sits slightly low (hips, not ribs). |
+| closed-guard | /moves/closed-guard.png | imageSrc already set (cc28f2b). Gemini text prompt. CHECK: one of White's hands is at Blue's neck, not the sleeve. |
+
+## Tried and rejected
+- side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
+- back-control try 1 (chat 924b948710505525): hooks unclear, one of White's legs missing.
