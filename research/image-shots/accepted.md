@@ -12,6 +12,7 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 | guillotine-choke | /moves/guillotine-choke.png | Gemini Auto, 'controlled training' wording. CHECK: Blue's left arm is hidden behind the bodies; White's hands clasped at Blue's head, elbow-to-side not obvious. |
 | butterfly-sweep | /moves/butterfly-sweep.png | Gemini Auto, chat 4415b55132eb45a5, try 1 plus one 'fix the hook' edit. CHECK: only one of White's legs is visible, so the hooking leg under Blue's thigh is implied, not shown; Blue's right leg is lifted and Blue is tipping over White's left shoulder. |
 | seoi-otoshi | /moves/seoi-otoshi.png | Gemini Auto, chat 2a269e02a2f42fb2, first try. CHECK: White's grips (lapel + sleeve) are hard to read; White's right elbow under Blue's armpit not clearly visible. |
+| ushiro-goshi | /moves/ushiro-goshi.png | Gemini Auto, chat 2a269e02a2f42fb2, first try. CHECK: Blue looks seated in the air rather than upright; White's lift reads mostly from the bent knees. |
 
 ## Tried and rejected
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
