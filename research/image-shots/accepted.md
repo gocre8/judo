@@ -10,11 +10,18 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 | half-guard-bottom | /moves/half-guard-bottom.png | Gemini text prompt. CHECK: leg trap clear; which hands are whose on White's chest is unclear, White's frame arm not obvious. |
 | triangle-choke | /moves/triangle-choke.png | Gemini Auto model, text prompt reworded as 'triangle position, controlled training' (choke wording was refused). CHECK: legs read more like ankles crossed high on Blue's back than a clear figure-four behind the knee; Blue's trapped right arm is hard to see. |
 | guillotine-choke | /moves/guillotine-choke.png | Gemini Auto, 'controlled training' wording. CHECK: Blue's left arm is hidden behind the bodies; White's hands clasped at Blue's head, elbow-to-side not obvious. |
+| butterfly-sweep | /moves/butterfly-sweep.png | Gemini Auto, chat 4415b55132eb45a5, try 1 plus one 'fix the hook' edit. CHECK: only one of White's legs is visible, so the hooking leg under Blue's thigh is implied, not shown; Blue's right leg is lifted and Blue is tipping over White's left shoulder. |
 
 ## Tried and rejected
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
 - back-control try 1 (chat 924b948710505525): hooks unclear, one of White's legs missing.
 - knee-on-belly try 1 (chat 9d8fbd40be27986b): White straddles Blue's hips; no shin across the belly. Retry: maybe restyle a ViCoS/CC photo.
+
+- 2026-12-17 batch (Auto model; chats 5a1b1b048fb07879, 5fea4595cc90f8e2). Gemini draws guard-bottom attacks/sweeps as a generic closed guard with a wrist or collar grip:
+  - hip-bump-sweep: 2 tries; drew the seated setup, no hip lift, Blue never tipping.
+  - guard-kimura: 2 tries; White flat holding a wrist, no figure-four over the shoulder.
+  - closed-guard-armbar: try 1 refused; try 2 a plain closed guard, White not perpendicular, legs not over the arm.
+  - scissor-sweep: 2 tries; White flat on his back, no shin across the belly.
 
 ## Queue (Geoffrey 2026-12-16: Gemini only for parallel/standing moves; no more photo restyles)
 Prompts ready in `research/image-shots/batch/<id>.txt`. The Pro image quota ran out on 2026-12-16 at about 22:30 EST, at the first item (triangle-choke, chat 4c06479d2175a8d4: "image generation tool limit has been reached"). Nothing in this queue has been generated yet.
