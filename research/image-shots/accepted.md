@@ -36,6 +36,12 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
   - okuri-eri-jime: 1 try (chat 7b91b9ee67e3e2fc); copied the RNC try's pose, arm across the collarbone, no collar V. Not retried (same pose bleed).
   - kosoto-gake: 2 tries (chat 411083560a953c8b); Blue falls backward but his leg flies forward between White's legs; no heel hook.
   - ashi-guruma: 2 tries (chat 411083560a953c8b); White's leg blocks Blue's ankle, not the knee; the edit came back nearly identical.
+  - uchi-mata-sukashi: 1 try (chat 0a7e1c428c273ec5); Blue's leg is low, kicking back between White's legs; no high sweep through empty air.
+  - kouchi-gaeshi: 2 sends (chat 565c8d3a7cf01507; first send got "tool call limit reached for this turn", not the daily quota); static grip, feet tangled, nobody lifting or falling.
+  - tsubame-gaeshi: 1 try (same chat); near-copy of the kouchi-gaeshi image, no sole-on-foot sweep.
+  - elbow-escape: 1 try (chat 50304aa0182da1f1, colours swapped so Blue is on top); White is on his side but no knee is sliding under Blue's leg, and Blue reads as kneeling beside him, not mounted.
+  - back-escape: 1 try (same chat); Blue kneels behind with no leg hooks, so it isn't back control; White's two-hand arm peel is right.
+  - ezekiel-choke: 1 try (same chat); upright mount, hand on the collar, no arm behind the head or sleeve grip (mount pose bleed again).
 
 ## Queue (Geoffrey 2026-12-16: Gemini only for parallel/standing moves; no more photo restyles)
 Prompts ready in `research/image-shots/batch/<id>.txt`. The Pro image quota ran out on 2026-12-16 at about 22:30 EST, at the first item (triangle-choke, chat 4c06479d2175a8d4: "image generation tool limit has been reached"). Nothing in this queue has been generated yet.
