@@ -11,6 +11,7 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 | triangle-choke | /moves/triangle-choke.png | Gemini Auto model, text prompt reworded as 'triangle position, controlled training' (choke wording was refused). CHECK: legs read more like ankles crossed high on Blue's back than a clear figure-four behind the knee; Blue's trapped right arm is hard to see. |
 | guillotine-choke | /moves/guillotine-choke.png | Gemini Auto, 'controlled training' wording. CHECK: Blue's left arm is hidden behind the bodies; White's hands clasped at Blue's head, elbow-to-side not obvious. |
 | butterfly-sweep | /moves/butterfly-sweep.png | Gemini Auto, chat 4415b55132eb45a5, try 1 plus one 'fix the hook' edit. CHECK: only one of White's legs is visible, so the hooking leg under Blue's thigh is implied, not shown; Blue's right leg is lifted and Blue is tipping over White's left shoulder. |
+| seoi-otoshi | /moves/seoi-otoshi.png | Gemini Auto, chat 2a269e02a2f42fb2, first try. CHECK: White's grips (lapel + sleeve) are hard to read; White's right elbow under Blue's armpit not clearly visible. |
 
 ## Tried and rejected
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
@@ -22,6 +23,9 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
   - guard-kimura: 2 tries; White flat holding a wrist, no figure-four over the shoulder.
   - closed-guard-armbar: try 1 refused; try 2 a plain closed guard, White not perpendicular, legs not over the arm.
   - scissor-sweep: 2 tries; White flat on his back, no shin across the belly.
+  - americana-from-mount: 2 tries (chat 32247238015ce3ad); White sits upright, Blue's arm across his own chest, no arm pinned beside the head, no figure-four.
+  - cross-collar-choke-from-mount: 1 try (first send silently vanished, resent); same upright mount, no collar X, White not leaning in. Not retried: all 3 mount images copy the upright pose of the mount.png style reference.
+  - ouchi-gaeshi: 2 tries (chat 2a269e02a2f42fb2; the edit turn silently vanished once, resent); both a static grip with legs crossed, nobody falling. Gemini draws judo counters as static grips.
 
 ## Queue (Geoffrey 2026-12-16: Gemini only for parallel/standing moves; no more photo restyles)
 Prompts ready in `research/image-shots/batch/<id>.txt`. The Pro image quota ran out on 2026-12-16 at about 22:30 EST, at the first item (triangle-choke, chat 4c06479d2175a8d4: "image generation tool limit has been reached"). Nothing in this queue has been generated yet.
