@@ -12,3 +12,4 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 - back-control try 1 (chat 924b948710505525): hooks unclear, one of White's legs missing.
 | back-control | /moves/back-control.png | Gemini text prompt, try 2. CHECK: seatbelt clear, one hook visible between Blue's knees; White's 2nd foot hidden. |
 | half-guard-bottom | /moves/half-guard-bottom.png | Gemini text prompt. CHECK: leg trap clear; which hands are whose on White's chest is unclear, White's frame arm not obvious. |
+- knee-on-belly try 1 (chat 9d8fbd40be27986b): White straddles Blue's hips; no shin across the belly. Retry: maybe restyle a ViCoS/CC photo.
