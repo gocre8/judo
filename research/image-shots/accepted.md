@@ -27,6 +27,11 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
   - americana-from-mount: 2 tries (chat 32247238015ce3ad); White sits upright, Blue's arm across his own chest, no arm pinned beside the head, no figure-four.
   - cross-collar-choke-from-mount: 1 try (first send silently vanished, resent); same upright mount, no collar X, White not leaning in. Not retried: all 3 mount images copy the upright pose of the mount.png style reference.
   - ouchi-gaeshi: 2 tries (chat 2a269e02a2f42fb2; the edit turn silently vanished once, resent); both a static grip with legs crossed, nobody falling. Gemini draws judo counters as static grips.
+  - sumi-gaeshi: try 1 refused (chat 2a269e02a2f42fb2); the reworded retry hung for hours with no reply.
+  - rear-naked-choke: 2 tries (chat 7b91b9ee67e3e2fc, style ref back-control.png); White's arm stays across Blue's chest/collarbone, never around the neck.
+  - okuri-eri-jime: 1 try (chat 7b91b9ee67e3e2fc); copied the RNC try's pose, arm across the collarbone, no collar V. Not retried (same pose bleed).
+  - kosoto-gake: 2 tries (chat 411083560a953c8b); Blue falls backward but his leg flies forward between White's legs; no heel hook.
+  - ashi-guruma: 2 tries (chat 411083560a953c8b); White's leg blocks Blue's ankle, not the knee; the edit came back nearly identical.
 
 ## Queue (Geoffrey 2026-12-16: Gemini only for parallel/standing moves; no more photo restyles)
 Prompts ready in `research/image-shots/batch/<id>.txt`. The Pro image quota ran out on 2026-12-16 at about 22:30 EST, at the first item (triangle-choke, chat 4c06479d2175a8d4: "image generation tool limit has been reached"). Nothing in this queue has been generated yet.
