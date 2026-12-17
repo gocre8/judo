@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-label="Butterfly Sweep">
+<rect width="400" height="470" fill="#FBF8F2"/>
+<rect x="14" y="44" width="372" height="366" rx="10" fill="#EFE7D6"/>
+<text x="20" y="30" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C2C2C">Butterfly Sweep</text>
+<path d="M178 95 L160 170 L172 228" stroke="#D85A30" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 95 L250 170 L228 228" stroke="#D85A30" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 95 L222 95 L215 185 L185 185 Z" fill="#993C1D" stroke="#993C1D" stroke-width="25" stroke-linejoin="round"/>
+<path d="M178 95 L222 95 L215 185 L185 185 Z" fill="#F5C4B3" stroke="#F5C4B3" stroke-width="22" stroke-linejoin="round"/>
+<circle cx="200" cy="65" r="18" fill="#F5C4B3" stroke="#993C1D" stroke-width="1.5"/>
+<path d="M176 252 L165 222 L180 196" stroke="#378ADD" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 252 L235 222 L220 196" stroke="#378ADD" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M183 300 L160 345 L178 398" stroke="#378ADD" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M217 300 L240 345 L222 398" stroke="#378ADD" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 252 L224 252 L217 300 L183 300 Z" fill="#185FA5" stroke="#185FA5" stroke-width="25" stroke-linejoin="round"/>
+<path d="M176 252 L224 252 L217 300 L183 300 Z" fill="#B5D4F4" stroke="#B5D4F4" stroke-width="22" stroke-linejoin="round"/>
+<circle cx="200" cy="232" r="18" fill="#B5D4F4" stroke="#185FA5" stroke-width="1.5"/>
+<path d="M185 185 L160 250 L182 300" stroke="#D85A30" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 185 L240 250 L218 300" stroke="#D85A30" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 280 L320 230" stroke="#2C2C2C" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M313 240 L320 230 L308 230" stroke="#2C2C2C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="432" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#444">Hooks inside the thighs, fall to a side, lift</text>
+<circle cx="26" cy="453" r="6" fill="#F5C4B3" stroke="#993C1D"/>
+<text x="38" y="457" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">You</text>
+<circle cx="86" cy="453" r="6" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="98" y="457" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">Partner</text>
+<text x="380" y="457" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#777">Top-down view · dashed = underneath</text>
+</svg>

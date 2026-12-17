@@ -19,9 +19,10 @@ export function MoveImage({ move, variant = "card" }: MoveImageProps) {
       <Image
         src={image.src}
         alt={image.label}
-        width={360}
-        height={540}
+        width={image.kind === "diagram" ? 400 : 360}
+        height={image.kind === "diagram" ? 470 : 540}
         className={variant === "card" ? "move-card__image" : "detail-image__img"}
+        unoptimized={image.kind === "diagram"}
       />
       {image.kind === "fallback" ? (
         <span className={variant === "card" ? "move-image__badge" : "move-image__badge move-image__badge--detail"}>

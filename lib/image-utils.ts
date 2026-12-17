@@ -1,3 +1,4 @@
+import { diagramMoveIds } from "@/data/diagrams";
 import { Move } from "@/lib/types";
 
 type PositionFallbackImage = {
@@ -103,6 +104,15 @@ export function getEffectiveImage(move: Move) {
       src: move.imageSrc,
       label: `${move.japaneseName} illustration`,
       kind: "dedicated" as const,
+    };
+  }
+
+  // Drawn top-down diagrams (2026-12-16): shown only when there is no real image.
+  if (diagramMoveIds.has(move.id)) {
+    return {
+      src: `/diagrams/${move.id}.svg`,
+      label: `${move.name} diagram`,
+      kind: "diagram" as const,
     };
   }
 
