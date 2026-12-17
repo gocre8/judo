@@ -22,7 +22,9 @@ im.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NON
 
 note = ' '.join(sys.argv[3:]) or 'ok'
 acc = 'research/image-shots/accepted.md'
-with open(acc, 'a') as f:
-    f.write(f'| {mid} | /moves/{mid}.png | {note} |\n')
+lines = open(acc).read().split('\n')
+last = max(i for i, l in enumerate(lines) if l.startswith('|'))  # end of the table
+lines.insert(last + 1, f'| {mid} | /moves/{mid}.png | {note} |')
+open(acc, 'w').write('\n'.join(lines))
 subprocess.run(['git', 'add', f'public/moves/{mid}.png', acc], check=True)
 print(f'{mid}: saved public/moves/{mid}.png, logged in {acc}')
