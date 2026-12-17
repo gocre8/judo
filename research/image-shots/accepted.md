@@ -15,6 +15,7 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 | ushiro-goshi | /moves/ushiro-goshi.png | Gemini Auto, chat 2a269e02a2f42fb2, first try. CHECK: Blue looks seated in the air rather than upright; White's lift reads mostly from the bent knees. |
 | utsuri-goshi | /moves/utsuri-goshi.png | Gemini Auto, chat 0a7e1c428c273ec5, first try. CHECK: reads like a plain forward hip throw (o-goshi); the lift-then-switch of utsuri-goshi can't show in one frame. |
 | harai-goshi-gaeshi | /moves/harai-goshi-gaeshi.png | Gemini Auto, chat 0a7e1c428c273ec5, first try. CHECK: only one of White's hands is visible (on Blue's shoulder); White stands on one foot, which reads as a reap but may look unstable. |
+| osoto-gaeshi | /moves/osoto-gaeshi.png | Gemini Auto, chat 0a7e1c428c273ec5, first try. CHECK: legs are tangled; Blue tips backward on one foot with White upright, but whose leg is reaping whose is not obvious. Lowest-confidence accept of the batch. |
 
 ## Tried and rejected
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
