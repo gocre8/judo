@@ -9,6 +9,7 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 | back-control | /moves/back-control.png | Gemini text prompt, try 2. CHECK: seatbelt clear, one hook visible between Blue's knees; White's 2nd foot hidden. |
 | half-guard-bottom | /moves/half-guard-bottom.png | Gemini text prompt. CHECK: leg trap clear; which hands are whose on White's chest is unclear, White's frame arm not obvious. |
 | triangle-choke | /moves/triangle-choke.png | Gemini Auto model, text prompt reworded as 'triangle position, controlled training' (choke wording was refused). CHECK: legs read more like ankles crossed high on Blue's back than a clear figure-four behind the knee; Blue's trapped right arm is hard to see. |
+| guillotine-choke | /moves/guillotine-choke.png | Gemini Auto, 'controlled training' wording. CHECK: Blue's left arm is hidden behind the bodies; White's hands clasped at Blue's head, elbow-to-side not obvious. |
 
 ## Tried and rejected
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
