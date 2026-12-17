@@ -13,3 +13,7 @@ Main session wires `imageSrc` from this table. Rows are appended by `save.py`.
 - side-control: 4 text prompts (all drew mount), Royce Gracie restyle (ambiguous source), ViCoS 0802760 restyle (Geoffrey rejected).
 - back-control try 1 (chat 924b948710505525): hooks unclear, one of White's legs missing.
 - knee-on-belly try 1 (chat 9d8fbd40be27986b): White straddles Blue's hips; no shin across the belly. Retry: maybe restyle a ViCoS/CC photo.
+
+## Queue (Geoffrey 2026-12-16: Gemini only for parallel/standing moves; no more photo restyles)
+Prompts ready in `research/image-shots/batch/<id>.txt`. The Pro image quota ran out on 2026-12-16 at about 22:30 EST, at the first item (triangle-choke, chat 4c06479d2175a8d4: "image generation tool limit has been reached"). Nothing in this queue has been generated yet.
+triangle-choke, guillotine-choke, guard-kimura, closed-guard-armbar, hip-bump-sweep, scissor-sweep, butterfly-sweep, americana-from-mount, ezekiel-choke, cross-collar-choke-from-mount, elbow-escape, upa-escape, rear-naked-choke, okuri-eri-jime, back-escape, ouchi-gaeshi, osoto-gaeshi, ashi-guruma, kouchi-gaeshi, kosoto-gake, tsubame-gaeshi, harai-goshi-gaeshi, utsuri-goshi, ushiro-goshi, sumi-gaeshi, uchi-mata-sukashi, seoi-otoshi
